@@ -38,6 +38,7 @@ install: \
 	/etc/apt/sources.list.d/third-party.sources \
 	/usr/bin/unzip \
 	/usr/bin/certbot \
+	/usr/lib/x86_64-linux-gnu/libatomic.so.1 \
 	$(DROPPY_EXECUTABLE) \
 	/usr/bin/recode \
 	/usr/bin/uchardet \
@@ -60,6 +61,10 @@ $(DROPPY_EXECUTABLE):
 
 $(NODE):
 	@echo 'Use nvm to install the latest LTS Node.'
+
+# Node 26+ prebuilt binaries link against it; Ubuntu doesn’t ship it by default.
+/usr/lib/x86_64-linux-gnu/libatomic.so.1:
+	apt-get install libatomic1
 
 /usr/bin/certbot:
 	apt-get install python3-certbot-nginx
