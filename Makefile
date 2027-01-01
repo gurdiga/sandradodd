@@ -137,8 +137,11 @@ reset-droppy-password-holly:
 	$(DROPPY) add HollyDodd "$$password" p
 	make restart-droppy
 
-check-npm-outdates:
-	@$(NPM) outdated --depth 99
+# Prints only on failure, so that cron emails only when there is something to fix.
+# Not `npm outdated`: it has no “latest” for droppy’s tarball URL, so it never reports.
+# $(NODE) is explicit because npm’s shebang finds Ubuntu’s old Node under cron.
+check-npm-audit:
+	@out=$$($(NODE) $(NPM) audit 2>&1) || echo "$$out"
 
 new-ssl-certificate:
 	# - Comment out SSH-related lines in nginx config
